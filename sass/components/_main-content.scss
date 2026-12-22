@@ -1,0 +1,309 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mxs;
+
+%padding-block-start {
+    padding-block-start: vars.$spacing-lg;
+}
+
+.page-content {
+    @include mxs.flex-column(vars.$spacing-3xl);
+    padding: vars.$spacing-lg;
+    font: {
+        family: vars.$font-family-dm-sans;
+        size: vars.$spacing-md;
+    }
+}
+
+// Visually hides the element while keeping it accessible to screen readers.
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.booking-overview {
+    @include mxs.flex-column(vars.$spacing-2xl);
+}
+
+.welcome-card {
+    @include mxs.flex-column(vars.$spacing-2xl);
+    background-color: vars.$terracotta-600;
+    color: vars.$neutral-0;
+    padding: vars.$spacing-lg;
+    border-radius: vars.$spacing-lg;
+    box-shadow: vars.$terracotta-400 0 4px 25px 0;
+    transform: rotate(2deg);
+}
+
+.welcome-card__header {
+    @include mxs.flex-center(space-between);
+    @include mxs.border-block-start(vars.$neutral-400);
+    padding-block-start: vars.$spacing-md;
+}
+
+.welcome-card__label {
+    align-self: flex-start;
+    font-size: vars.$spacing-sm;
+    text-transform: vars.$text-uppercase;
+}
+
+.welcome-card__content {
+    @include mxs.flex-column(vars.$spacing-lg);
+}
+
+.welcome-card__intro {
+    @include mxs.flex-column(vars.$spacing-xs);
+    color: vars.$sun-200;
+    font: {
+        family: vars.$font-family-fraunces;
+        size: vars.$spacing-lg;
+        style: italic;
+    }
+}
+
+.welcome-card__host-name {
+    color: vars.$neutral-0;
+    font-size: vars.$spacing-2xl;
+}
+
+.welcome-card__room {
+    @include mxs.flex-column(vars.$spacing-xs);
+}
+
+.welcome-card__room-label {
+    text-transform: vars.$text-uppercase;
+    letter-spacing: 1px;
+    font: {
+        family: vars.$font-family-dm-mono;
+        size: vars.$spacing-sm;
+    }
+}
+
+.welcome-card__room-name {
+    font: {
+        family: vars.$font-family-fraunces;
+        size: vars.$spacing-lg;
+    }
+}
+
+.booking-overview__illustration {
+    align-self: flex-start;
+    display: none;
+}
+
+.receipt {
+    @include mxs.flex-column(vars.$spacing-lg);
+    background-color: vars.$neutral-0;
+    padding: vars.$spacing-lg;
+    border-radius: vars.$spacing-lg;
+    box-shadow: vars.$neutral-400 0 5px 10px 0;
+    transform: rotate(-2deg);
+}
+
+.receipt__meta {
+    @include mxs.flex-center(space-between, row);
+    color: vars.$neutral-600;
+    font: {
+        family: vars.$font-family-dm-mono;
+        size: vars.$spacing-sm;
+        weight: 500;
+    }
+    text: {
+        transform: vars.$text-uppercase;
+        align: right;
+    }
+}
+
+.receipt__label {
+    align-self: flex-start;
+}
+
+.receipt__title {
+    font: {
+        family: vars.$font-family-fraunces;
+        size: vars.$spacing-xl;
+    }
+}
+
+.receipt__dates {
+    @include mxs.flex-center(space-between, row);
+    @include mxs.border-block-start(vars.$neutral-400);
+    @extend %padding-block-start;
+    color: vars.$neutral-600;
+    text-align: center;
+}
+
+.receipt__date-label {
+    text-transform: vars.$text-uppercase;
+    margin-block-end: vars.$spacing-md;
+    font: {
+        family: vars.$font-family-dm-mono;
+        size: vars.$spacing-sm;
+    }
+}
+
+.receipt__date {
+    color: vars.$neutral-900;
+    margin-block-end: vars.$spacing-xs;
+    font: {
+        family: vars.$font-family-fraunces;
+        size: vars.$spacing-2xl;
+    }
+}
+
+.receipt__items {
+    @include mxs.flex-column(vars.$spacing-sm);
+    @include mxs.border-block-start(vars.$neutral-400);
+    @extend %padding-block-start;
+    color: vars.$neutral-800;
+    font-weight: 500;
+}
+
+.receipt__item {
+    @include mxs.flex-center(space-between, row);
+    gap: vars.$spacing-md;
+}
+
+.receipt__item-price {
+    font-family: vars.$font-family-dm-mono;
+    color: vars.$neutral-600;
+    white-space: nowrap;
+}
+
+.receipt__total {
+    @include mxs.flex-column(vars.$spacing-lg);
+    @include mxs.border-block-start(vars.$neutral-600, solid);
+    @extend %padding-block-start;
+
+    & > * {
+        @include mxs.flex-center(space-between, row);
+    }
+}
+
+.receipt__total-label {
+    color: vars.$neutral-600;
+    text-transform: vars.$text-uppercase;
+    font-family: vars.$font-family-dm-mono;
+}
+
+.receipt__total-amount {
+    font: {
+        family: vars.$font-family-fraunces;
+        size: vars.$spacing-xl;
+    }
+}
+
+.info-cards {
+    @include mxs.flex-center(center, column, stretch);
+    row-gap: vars.$spacing-lg;
+}
+
+.info-card {
+    @include mxs.flex-column(vars.$spacing-lg);
+    background-color: vars.$neutral-0;
+    padding: vars.$spacing-lg;
+    border-radius: vars.$spacing-lg;
+    border: 1px solid vars.$neutral-400;
+}
+
+.info-card__header {
+    @include mxs.flex-center(space-between, row);
+    color: vars.$terracotta-600;
+    text-transform: vars.$text-uppercase;
+    font-family: vars.$font-family-dm-mono;
+}
+
+.info-card__icon {
+    background-color: vars.$terracotta-600;
+    padding: vars.$spacing-xs;
+    border-radius: vars.$spacing-sm;
+}
+
+.info-card__category {
+    @include mxs.flex-center(center, row);
+    column-gap: vars.$spacing-xs;
+}
+
+.info-card__number {
+    font: {
+        family: vars.$font-family-fraunces;
+        size: vars.$spacing-xl;
+    }
+}
+
+.info-card__content {
+    @include mxs.flex-column(vars.$spacing-xs);
+}
+
+.info-card__title {
+    font: {
+        family: vars.$font-family-fraunces;
+        weight: 400;
+    }
+}
+
+.info-card__subtitle {
+    color: vars.$neutral-600;
+}
+
+.info-card__subject {
+    color: vars.$neutral-800;
+    font-weight: 500;
+}
+
+.info-card--breakfast {
+    .info-card__header {
+        color: vars.$rose-500;
+    }
+
+    .info-card__icon {
+        background-color: vars.$rose-500;
+    }
+}
+
+.info-card--wifi {
+    .info-card__header {
+        color: vars.$blue-500;
+    }
+
+    .info-card__icon {
+        background-color: vars.$blue-500;
+    }
+
+    .info-card__subject {
+        @include mxs.flex-column(vars.$spacing-xs);
+    }
+
+    .info-card__credential-row {
+        @include mxs.flex-center(space-between, row);
+        padding: vars.$spacing-xs;
+        background-color: vars.$neutral-400;
+        border-radius: vars.$spacing-xs;
+    }
+
+    .info-card__credential-label {
+        text-transform: vars.$text-uppercase;
+        color: vars.$neutral-600;
+        font-size: vars.$spacing-sm;
+        letter-spacing: 1px;
+    }
+
+    .info-card__copy-button {
+        color: vars.$neutral-600;
+        padding: 1px;
+        background-color: vars.$neutral-200;
+        border: 1px solid vars.$neutral-600;
+        border-radius: vars.$spacing-sm;
+        font: {
+            family: vars.$font-family-dm-mono;
+            size: vars.$spacing-sm;
+        }
+        text-transform: vars.$text-uppercase;
+        cursor: pointer;
+    }
+}
