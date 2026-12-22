@@ -1,0 +1,19 @@
+@use "../abstracts/variables" as vars;
+
+.site-footer {
+    font-family: vars.$font-family-dm-sans;
+    background-color: vars.$neutral-900;
+    color: vars.$neutral-0;
+    padding: vars.$spacing-lg;
+    line-height: 1.6;
+    text: {
+        wrap: balance;
+        align: center;
+    }
+}
+
+.site-footer__link {
+    font-family: vars.$font-family-dm-mono;
+    color: vars.$sun-500;
+    text-underline-offset: 2px;
+}
