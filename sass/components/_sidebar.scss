@@ -1,0 +1,112 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mxs;
+.sidebar {
+    @include mxs.flex-column(vars.$spacing-sm);
+    background-color: vars.$neutral-100;
+    width: 100%;
+    padding: vars.$spacing-lg;
+    border-block-end: 1px solid vars.$neutral-400;
+    font: {
+        family: vars.$font-family-dm-sans;
+        size: vars.$spacing-md;
+    }
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 5;
+}
+
+.sidebar__brand {
+    @include mxs.flex-center(space-between, row);
+}
+
+.sidebar__menu-toggle {
+    @include mxs.flex-center;
+    overflow: hidden;
+    width: 30px;
+    aspect-ratio: 1;
+    border: 1px solid vars.$neutral-400;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.sidebar__content {
+    @include mxs.flex-column(vars.$spacing-2xl);
+    @include mxs.border-block-start(vars.$neutral-400, solid);
+    padding-block-start: vars.$spacing-sm;
+    display: none;
+}
+
+.sidebar__nav {
+    @include mxs.flex-column;
+}
+
+.sidebar__link {
+    display: flex;
+    gap: vars.$spacing-sm;
+    color: inherit;
+    border-radius: vars.$spacing-md;
+    padding: vars.$spacing-sm;
+    text-decoration: none;
+}
+
+.sidebar__link--active {
+    background-color: vars.$neutral-0;
+    position: relative;
+}
+
+.sidebar__notification {
+    @include mxs.flex-center;
+    background-color: vars.$terracotta-700;
+    color: vars.$neutral-0;
+    width: 19px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+}
+
+.sidebar__weather {
+    @include mxs.flex-column(vars.$spacing-xs);
+    background-color: vars.$sun-300;
+    border-radius: vars.$spacing-lg;
+    padding: vars.$spacing-sm;
+    overflow: hidden;
+    position: relative;
+}
+
+.sidebar__weather-label {
+    font: {
+        family: vars.$font-family-dm-mono;
+        size: vars.$spacing-sm;
+    }
+    text-transform: vars.$text-uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar__weather-temperature {
+    font: {
+        family: vars.$font-family-fraunces;
+        size: vars.$spacing-2xl;
+    }
+}
+
+.sidebar__weather-icon {
+    position: absolute;
+    top: -30px;
+    right: -10px;
+}
+
+.sidebar__details {
+    @include mxs.flex-column(vars.$spacing-sm);
+    @include mxs.border-block-start(vars.$neutral-400);
+    padding-block: vars.$spacing-sm;
+    text-transform: vars.$text-uppercase;
+    font: {
+        family: vars.$font-family-dm-mono;
+        weight: 500;
+        size: vars.$spacing-sm;
+    }
+}
