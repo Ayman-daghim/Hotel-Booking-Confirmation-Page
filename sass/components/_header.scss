@@ -1,0 +1,52 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mxs;
+
+.page-header {
+    @include mxs.flex-column(vars.$spacing-xl);
+    padding: vars.$spacing-lg;
+    margin-block-start: 80px;
+}
+
+.page-header__status {
+    color: vars.$neutral-600;
+    margin-block-end: vars.$spacing-xs;
+    text-transform: vars.$text-uppercase;
+    font: {
+        family: vars.$font-family-dm-mono;
+        size: vars.$spacing-md;
+    }
+}
+
+.page-header__title {
+    font: {
+        family: vars.$font-family-fraunces;
+        weight: 400;
+    }
+}
+
+.page-header__guest-name {
+    color: vars.$terracotta-600;
+    font-style: italic;
+}
+
+.page-header__actions {
+    display: flex;
+    gap: vars.$spacing-md;
+}
+
+.page-header__button {
+    flex-basis: calc((100% - vars.$spacing-md) / 2);
+    padding: vars.$spacing-sm;
+    border: 1px solid vars.$neutral-400;
+    border-radius: 30px;
+    cursor: pointer;
+    font: {
+        family: vars.$font-family-dm-sans;
+        weight: 500;
+    }
+}
+
+.page-header__button--primary {
+    background-color: vars.$neutral-900;
+    color: vars.$neutral-0;
+}
