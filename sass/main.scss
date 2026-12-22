@@ -1,0 +1,16 @@
+@use "abstracts/variables" as vars;
+@use "abstracts/mixins" as mxs;
+
+@use "base/reset";
+
+@use "components/sidebar";
+@use "components/header";
+@use "components/main-content";
+@use "components/footer";
+
+body {
+    @include mxs.flex-column(vars.$spacing-2xl);
+    font-family: vars.$font-family-fraunces;
+    background-color: vars.$neutral-100;
+    color: vars.$neutral-900;
+}
