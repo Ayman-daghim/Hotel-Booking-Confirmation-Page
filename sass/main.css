@@ -34,6 +34,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-color: inherit;
   overflow: hidden;
   width: 30px;
   aspect-ratio: 1;
@@ -168,6 +169,11 @@
   font-weight: 500;
 }
 
+.page-header__button--secondary {
+  background-color: hsl(0, 0%, 100%);
+  color: hsl(33, 15%, 15%);
+}
+
 .page-header__button--primary {
   background-color: hsl(33, 15%, 15%);
   color: hsl(0, 0%, 100%);
@@ -228,6 +234,10 @@
   align-self: flex-start;
   font-size: 0.625rem;
   text-transform: uppercase;
+}
+
+.welcome-card__icon {
+  align-self: flex-end;
 }
 
 .welcome-card__content {

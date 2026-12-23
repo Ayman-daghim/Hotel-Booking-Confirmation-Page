@@ -22,6 +22,7 @@
 
 .sidebar__menu-toggle {
     @include mxs.flex-center;
+    background-color: inherit;
     overflow: hidden;
     width: 30px;
     aspect-ratio: 1;

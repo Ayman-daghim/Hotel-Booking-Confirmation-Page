@@ -52,6 +52,10 @@
     text-transform: vars.$text-uppercase;
 }
 
+.welcome-card__icon {
+    align-self: flex-end;
+}
+
 .welcome-card__content {
     @include mxs.flex-column(vars.$spacing-lg);
 }
