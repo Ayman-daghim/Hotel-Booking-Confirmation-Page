@@ -31,10 +31,11 @@
 }
 
 .sidebar__content {
-    @include mxs.flex-column(vars.$spacing-2xl);
+    display: none;
+    flex-direction: column;
+    gap: vars.$spacing-2xl;
     @include mxs.border-block-start(vars.$neutral-400, solid);
     padding-block-start: vars.$spacing-sm;
-    display: none;
 }
 
 .sidebar__nav {
