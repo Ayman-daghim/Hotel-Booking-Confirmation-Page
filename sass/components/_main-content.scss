@@ -6,7 +6,8 @@
 }
 
 .page-content {
-    @include mxs.flex-column(vars.$spacing-3xl);
+    grid-area: main;
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-3xl);
     padding: vars.$spacing-lg;
     font: {
         family: vars.$font-family-dm-sans;
@@ -20,48 +21,75 @@
     width: 1px;
     height: 1px;
     margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
     border: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .booking-overview {
-    @include mxs.flex-column(vars.$spacing-2xl);
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-2xl);
+    isolation: isolate;
+    position: relative;
+}
+
+.booking-overview__hover-hint {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    position: absolute;
+    z-index: 5;
+    cursor: pointer;
+}
+
+.booking-overview__hover-content {
+    @include mxs.flex-center($direction: row, $gap: vars.$spacing-sm);
+    font: {
+        family: vars.$font-family-dm-mono;
+        size: vars.$spacing-sm;
+    }
+    text-transform: vars.$text-uppercase;
+    color: vars.$neutral-600;
 }
 
 .welcome-card {
-    @include mxs.flex-column(vars.$spacing-2xl);
+    @include mxs.flex-center(
+        $justify: flex-start,
+        $align: stretch,
+        $gap: vars.$spacing-2xl
+    );
     background-color: vars.$terracotta-600;
     color: vars.$neutral-0;
     padding: vars.$spacing-lg;
     border-radius: vars.$spacing-lg;
     box-shadow: vars.$terracotta-400 0 4px 25px 0;
     transform: rotate(2deg);
+    z-index: 2;
 }
 
 .welcome-card__header {
-    @include mxs.flex-center(space-between);
+    @include mxs.flex-center(
+        $direction: row,
+        $justify: space-between,
+        $align: flex-start
+    );
     @include mxs.border-block-start(vars.$neutral-400);
     padding-block-start: vars.$spacing-md;
 }
 
 .welcome-card__label {
-    align-self: flex-start;
     font-size: vars.$spacing-sm;
     text-transform: vars.$text-uppercase;
 }
 
-.welcome-card__icon {
-    align-self: flex-end;
-}
-
 .welcome-card__content {
-    @include mxs.flex-column(vars.$spacing-lg);
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-lg);
 }
 
 .welcome-card__intro {
-    @include mxs.flex-column(vars.$spacing-xs);
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-xs);
     color: vars.$sun-200;
     font: {
         family: vars.$font-family-fraunces;
@@ -76,7 +104,7 @@
 }
 
 .welcome-card__room {
-    @include mxs.flex-column(vars.$spacing-xs);
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-xs);
 }
 
 .welcome-card__room-label {
@@ -96,21 +124,28 @@
 }
 
 .booking-overview__illustration {
-    align-self: flex-start;
     display: none;
+    align-self: center;
+    position: absolute;
+    z-index: 0;
 }
 
 .receipt {
-    @include mxs.flex-column(vars.$spacing-lg);
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-lg);
     background-color: vars.$neutral-0;
     padding: vars.$spacing-lg;
     border-radius: vars.$spacing-lg;
     box-shadow: vars.$neutral-400 0 5px 10px 0;
     transform: rotate(-2deg);
+    z-index: 1;
 }
 
 .receipt__meta {
-    @include mxs.flex-center(space-between, row);
+    @include mxs.flex-center(
+        $direction: row,
+        $justify: space-between,
+        $align: flex-start
+    );
     color: vars.$neutral-600;
     font: {
         family: vars.$font-family-dm-mono;
@@ -123,10 +158,6 @@
     }
 }
 
-.receipt__label {
-    align-self: flex-start;
-}
-
 .receipt__title {
     font: {
         family: vars.$font-family-fraunces;
@@ -135,7 +166,7 @@
 }
 
 .receipt__dates {
-    @include mxs.flex-center(space-between, row);
+    @include mxs.flex-center($direction: row, $justify: space-between);
     @include mxs.border-block-start(vars.$neutral-400);
     @extend %padding-block-start;
     color: vars.$neutral-600;
@@ -161,7 +192,7 @@
 }
 
 .receipt__items {
-    @include mxs.flex-column(vars.$spacing-sm);
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-sm);
     @include mxs.border-block-start(vars.$neutral-400);
     @extend %padding-block-start;
     color: vars.$neutral-800;
@@ -169,8 +200,11 @@
 }
 
 .receipt__item {
-    @include mxs.flex-center(space-between, row);
-    gap: vars.$spacing-md;
+    @include mxs.flex-center(
+        $direction: row,
+        $justify: space-between,
+        $gap: vars.$spacing-md
+    );
 }
 
 .receipt__item-price {
@@ -180,12 +214,12 @@
 }
 
 .receipt__total {
-    @include mxs.flex-column(vars.$spacing-lg);
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-lg);
     @include mxs.border-block-start(vars.$neutral-600, solid);
     @extend %padding-block-start;
 
     & > * {
-        @include mxs.flex-center(space-between, row);
+        @include mxs.flex-center($direction: row, $justify: space-between);
     }
 }
 
@@ -203,12 +237,11 @@
 }
 
 .info-cards {
-    @include mxs.flex-center(center, column, stretch);
-    row-gap: vars.$spacing-lg;
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-lg);
 }
 
 .info-card {
-    @include mxs.flex-column(vars.$spacing-lg);
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-lg);
     background-color: vars.$neutral-0;
     padding: vars.$spacing-lg;
     border-radius: vars.$spacing-lg;
@@ -216,21 +249,20 @@
 }
 
 .info-card__header {
-    @include mxs.flex-center(space-between, row);
+    @include mxs.flex-center($direction: row, $justify: space-between);
     color: vars.$terracotta-600;
     text-transform: vars.$text-uppercase;
     font-family: vars.$font-family-dm-mono;
+}
+
+.info-card__category {
+    @include mxs.flex-center($direction: row, $gap: vars.$spacing-xs);
 }
 
 .info-card__icon {
     background-color: vars.$terracotta-600;
     padding: vars.$spacing-xs;
     border-radius: vars.$spacing-sm;
-}
-
-.info-card__category {
-    @include mxs.flex-center(center, row);
-    column-gap: vars.$spacing-xs;
 }
 
 .info-card__number {
@@ -241,7 +273,7 @@
 }
 
 .info-card__content {
-    @include mxs.flex-column(vars.$spacing-xs);
+    @include mxs.flex-center($align: flex-start, $gap: vars.$spacing-xs);
 }
 
 .info-card__title {
@@ -280,11 +312,11 @@
     }
 
     .info-card__subject {
-        @include mxs.flex-column(vars.$spacing-xs);
+        @include mxs.flex-center($align: stretch, $gap: vars.$spacing-xs);
     }
 
     .info-card__credential-row {
-        @include mxs.flex-center(space-between, row);
+        @include mxs.flex-center($direction: row, $justify: space-between);
         padding: vars.$spacing-xs;
         background-color: vars.$neutral-400;
         border-radius: vars.$spacing-xs;

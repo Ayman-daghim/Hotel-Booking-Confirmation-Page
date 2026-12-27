@@ -2,7 +2,8 @@
 @use "../abstracts/mixins" as mxs;
 
 .page-header {
-    @include mxs.flex-column(vars.$spacing-xl);
+    grid-area: header;
+    @include mxs.flex-center($align: stretch, $gap: vars.$spacing-xl);
     padding: vars.$spacing-lg;
     margin-block-start: 80px;
 }
@@ -30,8 +31,7 @@
 }
 
 .page-header__actions {
-    display: flex;
-    gap: vars.$spacing-md;
+    @include mxs.flex-center($direction: row, $gap: vars.$spacing-md);
 }
 
 .page-header__button {

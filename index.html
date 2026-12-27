@@ -147,8 +147,24 @@
 
         <main class="page-content">
             <section class="booking-overview">
-                <h2 class="visually-hidden">Booking Overview</h2>
                 <!-- Hidden visually, but accessible to screen readers. -->
+                <h2 class="visually-hidden">Booking Overview</h2>
+
+                <img
+                    class="booking-overview__illustration"
+                    src="images/illustration-sun.svg"
+                    alt=""
+                />
+
+                <!-- Interactive state using hover -->
+                <div class="booking-overview__hover-hint">
+                    <div class="booking-overview__hover-content">
+                        <img src="images/icon-sparkle.svg" alt="" />
+                        <span>Hover To Fan</span>
+                        <img src="images/icon-sparkle.svg" alt="" />
+                    </div>
+                </div>
+
                 <article class="welcome-card">
                     <div class="welcome-card__header">
                         <div class="welcome-card__label">Welcome Card</div>
@@ -178,12 +194,6 @@
                         <span class="welcome-card__room-name">La Garrigue</span>
                     </div>
                 </article>
-
-                <img
-                    class="booking-overview__illustration"
-                    src="images/illustration-sun.svg"
-                    alt=""
-                />
 
                 <article class="receipt">
                     <div class="receipt__header">
@@ -255,8 +265,9 @@
             </section>
 
             <section class="info-cards">
-                <h2 class="visually-hidden">Booking Overview</h2>
                 <!-- Hidden visually, but accessible to screen readers. -->
+                <h2 class="visually-hidden">Guest Information</h2>
+
                 <div class="info-card info-card--arrival">
                     <div class="info-card__header">
                         <div class="info-card__category">

@@ -1,6 +1,7 @@
 @use "../abstracts/variables" as vars;
 
 .site-footer {
+    grid-area: footer;
     font-family: vars.$font-family-dm-sans;
     background-color: vars.$neutral-900;
     color: vars.$neutral-0;
