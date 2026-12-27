@@ -31,6 +31,22 @@
     @include mxs.flex-center($align: stretch, $gap: vars.$spacing-2xl);
     isolation: isolate;
     position: relative;
+
+    //Responsive Design
+    @include mxs.responsive(700px) {
+        align-self: center;
+        max-width: 85%;
+    }
+
+    @include mxs.responsive(1250px) {
+        @include mxs.flex-center(
+            $direction: row-reverse,
+            $align: stretch,
+            $gap: vars.$spacing-xl
+        );
+        padding-block-end: vars.$spacing-2xl;
+        margin-block-end: vars.$spacing-2xl;
+    }
 }
 
 .booking-overview__hover-hint {
@@ -42,6 +58,11 @@
     position: absolute;
     z-index: 5;
     cursor: pointer;
+
+    // Responsive Design
+    @include mxs.responsive(1250px) {
+        display: flex;
+    }
 }
 
 .booking-overview__hover-content {
@@ -67,6 +88,14 @@
     box-shadow: vars.$terracotta-400 0 4px 25px 0;
     transform: rotate(2deg);
     z-index: 2;
+
+    //Responsive Design
+    @include mxs.responsive(1250px) {
+        justify-content: space-between;
+        flex-basis: calc((90% - vars.$spacing-2xl) / 2);
+        transform-origin: left top;
+        transform: rotate(5deg);
+    }
 }
 
 .welcome-card__header {
@@ -128,6 +157,11 @@
     align-self: center;
     position: absolute;
     z-index: 0;
+
+    //Responsive Design
+    @include mxs.responsive(1250px) {
+        display: inline;
+    }
 }
 
 .receipt {
@@ -138,6 +172,13 @@
     box-shadow: vars.$neutral-400 0 5px 10px 0;
     transform: rotate(-2deg);
     z-index: 1;
+
+    //Responsive Design
+    @include mxs.responsive(1250px) {
+        flex-basis: calc((90% - vars.$spacing-2xl) / 2);
+        transform-origin: right top;
+        transform: rotate(-5deg);
+    }
 }
 
 .receipt__meta {
@@ -171,6 +212,11 @@
     @extend %padding-block-start;
     color: vars.$neutral-600;
     text-align: center;
+
+    //Responsive Design
+    @include mxs.responsive(550px) {
+        justify-content: space-around;
+    }
 }
 
 .receipt__date-label {
@@ -238,6 +284,26 @@
 
 .info-cards {
     @include mxs.flex-center($align: stretch, $gap: vars.$spacing-lg);
+
+    //Responsive Design
+    @include mxs.responsive(550px) {
+        align-self: center;
+        max-width: 80%;
+    }
+
+    @include mxs.responsive(1000px) {
+        @include mxs.flex-center(
+            $direction: row,
+            $align: stretch,
+            $gap: vars.$spacing-lg
+        );
+        flex-wrap: wrap;
+    }
+
+    @include mxs.responsive(1250px) {
+        max-width: 90%;
+        padding: vars.$spacing-xl;
+    }
 }
 
 .info-card {
@@ -246,6 +312,15 @@
     padding: vars.$spacing-lg;
     border-radius: vars.$spacing-lg;
     border: 1px solid vars.$neutral-400;
+
+    //Responsive Design
+    @include mxs.responsive(1000px) {
+        flex-basis: calc((100% - vars.$spacing-lg) / 2);
+    }
+
+    @include mxs.responsive(1250px) {
+        flex-basis: calc((100% - (2 * vars.$spacing-lg)) / 3);
+    }
 }
 
 .info-card__header {

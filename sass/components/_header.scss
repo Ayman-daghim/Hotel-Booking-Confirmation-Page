@@ -6,6 +6,16 @@
     @include mxs.flex-center($align: stretch, $gap: vars.$spacing-xl);
     padding: vars.$spacing-lg;
     margin-block-start: 80px;
+
+    //Responsive Design
+    @include mxs.responsive(700px) {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    @include mxs.responsive(1250px) {
+        margin-block-start: 0;
+    }
 }
 
 .page-header__status {
@@ -32,6 +42,18 @@
 
 .page-header__actions {
     @include mxs.flex-center($direction: row, $gap: vars.$spacing-md);
+
+    //Responsive Design
+    @include mxs.responsive(700px) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    @include mxs.responsive(1000px) {
+        flex-direction: row;
+        align-items: center;
+        flex-basis: 300px;
+    }
 }
 
 .page-header__button {

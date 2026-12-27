@@ -16,6 +16,13 @@
     top: 0;
     left: 0;
     z-index: 5;
+
+    //Responsive Design
+    @include mxs.responsive(1250px) {
+        position: static;
+        border-inline-end: 1px solid vars.$neutral-400;
+        border-block-end: none;
+    }
 }
 
 .sidebar__brand {
@@ -31,6 +38,11 @@
     border: 1px solid vars.$neutral-400;
     border-radius: 3px;
     cursor: pointer;
+
+    //Responsive Design
+    @include mxs.responsive(1250px) {
+        display: none;
+    }
 }
 
 .sidebar__content {
@@ -40,6 +52,11 @@
     gap: vars.$spacing-2xl;
     @include mxs.border-block-start(vars.$neutral-400, solid);
     padding-block-start: vars.$spacing-sm;
+
+    //Responsive Design
+    @include mxs.responsive(1250px) {
+        display: flex;
+    }
 }
 
 .sidebar__nav {
@@ -84,6 +101,11 @@
     padding: vars.$spacing-lg;
     overflow: hidden;
     position: relative;
+
+    //Responsive Design
+    @include mxs.responsive(550px) {
+        max-width: 300px;
+    }
 }
 
 .sidebar__weather-label {

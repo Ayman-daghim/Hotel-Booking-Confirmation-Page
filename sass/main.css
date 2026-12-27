@@ -24,6 +24,13 @@
   left: 0;
   z-index: 5;
 }
+@media (min-width: 1250px) {
+  .sidebar {
+    position: static;
+    border-inline-end: 1px solid hsl(36, 22%, 86%);
+    border-block-end: none;
+  }
+}
 
 .sidebar__brand {
   display: flex;
@@ -47,6 +54,11 @@
   border-radius: 3px;
   cursor: pointer;
 }
+@media (min-width: 1250px) {
+  .sidebar__menu-toggle {
+    display: none;
+  }
+}
 
 .sidebar__content {
   flex-grow: 1;
@@ -55,6 +67,11 @@
   gap: 2rem;
   border-block-start: 1px solid hsl(36, 22%, 86%);
   padding-block-start: 0.625rem;
+}
+@media (min-width: 1250px) {
+  .sidebar__content {
+    display: flex;
+  }
 }
 
 .sidebar__nav {
@@ -112,6 +129,11 @@
   overflow: hidden;
   position: relative;
 }
+@media (min-width: 550px) {
+  .sidebar__weather {
+    max-width: 300px;
+  }
+}
 
 .sidebar__weather-label {
   font-family: "DM Mono", monospace;
@@ -156,6 +178,17 @@
   padding: 1rem;
   margin-block-start: 80px;
 }
+@media (min-width: 700px) {
+  .page-header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+@media (min-width: 1250px) {
+  .page-header {
+    margin-block-start: 0;
+  }
+}
 
 .page-header__status {
   color: hsl(33, 17%, 41%);
@@ -181,6 +214,19 @@
   justify-content: center;
   align-items: center;
   gap: 0.875rem;
+}
+@media (min-width: 700px) {
+  .page-header__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (min-width: 1000px) {
+  .page-header__actions {
+    flex-direction: row;
+    align-items: center;
+    flex-basis: 300px;
+  }
 }
 
 .page-header__button {
@@ -239,6 +285,23 @@
   isolation: isolate;
   position: relative;
 }
+@media (min-width: 700px) {
+  .booking-overview {
+    align-self: center;
+    max-width: 85%;
+  }
+}
+@media (min-width: 1250px) {
+  .booking-overview {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1.5rem;
+    padding-block-end: 2rem;
+    margin-block-end: 2rem;
+  }
+}
 
 .booking-overview__hover-hint {
   display: none;
@@ -249,6 +312,11 @@
   position: absolute;
   z-index: 5;
   cursor: pointer;
+}
+@media (min-width: 1250px) {
+  .booking-overview__hover-hint {
+    display: flex;
+  }
 }
 
 .booking-overview__hover-content {
@@ -276,6 +344,14 @@
   box-shadow: hsl(22, 72%, 56%) 0 4px 25px 0;
   transform: rotate(2deg);
   z-index: 2;
+}
+@media (min-width: 1250px) {
+  .welcome-card {
+    justify-content: space-between;
+    flex-basis: calc((90% - 2rem) / 2);
+    transform-origin: left top;
+    transform: rotate(5deg);
+  }
 }
 
 .welcome-card__header {
@@ -344,6 +420,11 @@
   position: absolute;
   z-index: 0;
 }
+@media (min-width: 1250px) {
+  .booking-overview__illustration {
+    display: inline;
+  }
+}
 
 .receipt {
   display: flex;
@@ -357,6 +438,13 @@
   box-shadow: hsl(36, 22%, 86%) 0 5px 10px 0;
   transform: rotate(-2deg);
   z-index: 1;
+}
+@media (min-width: 1250px) {
+  .receipt {
+    flex-basis: calc((90% - 2rem) / 2);
+    transform-origin: right top;
+    transform: rotate(-5deg);
+  }
 }
 
 .receipt__meta {
@@ -387,6 +475,11 @@
   border-block-start: 1px dashed hsl(36, 22%, 86%);
   color: hsl(33, 17%, 41%);
   text-align: center;
+}
+@media (min-width: 550px) {
+  .receipt__dates {
+    justify-content: space-around;
+  }
 }
 
 .receipt__date-label {
@@ -462,6 +555,28 @@
   align-items: stretch;
   gap: 1rem;
 }
+@media (min-width: 550px) {
+  .info-cards {
+    align-self: center;
+    max-width: 80%;
+  }
+}
+@media (min-width: 1000px) {
+  .info-cards {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 1250px) {
+  .info-cards {
+    max-width: 90%;
+    padding: 1.5rem;
+  }
+}
 
 .info-card {
   display: flex;
@@ -473,6 +588,16 @@
   padding: 1rem;
   border-radius: 1rem;
   border: 1px solid hsl(36, 22%, 86%);
+}
+@media (min-width: 1000px) {
+  .info-card {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+@media (min-width: 1250px) {
+  .info-card {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
 }
 
 .info-card__header {
@@ -600,4 +725,14 @@ body {
   font-family: "Fraunces", serif;
   background-color: hsl(35, 60%, 96%);
   color: hsl(33, 15%, 15%);
+}
+@media (min-width: 1250px) {
+  body {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "sidebar header" "sidebar main" "sidebar footer";
+    gap: 0;
+    row-gap: 1rem;
+  }
 }/*# sourceMappingURL=main.css.map */
