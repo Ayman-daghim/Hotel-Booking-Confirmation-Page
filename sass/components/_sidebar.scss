@@ -54,14 +54,16 @@
 .sidebar__content {
     flex-grow: 1;
     display: none;
-    flex-direction: column;
-    gap: vars.$spacing-2xl;
     @include mxs.border-block-start(vars.$neutral-400, solid);
     padding-block-start: vars.$spacing-sm;
 
     //Responsive Design
     @include mxs.responsive(1250px) {
-        display: flex;
+        @include mxs.flex-center(
+            $justify: flex-start,
+            $align: stretch,
+            $gap: vars.$spacing-2xl
+        );
     }
 }
 
@@ -112,6 +114,7 @@
     @include mxs.flex-center($align: stretch, $gap: vars.$spacing-xs);
     background-color: vars.$sun-300;
     border-radius: vars.$spacing-md;
+    margin-block: vars.$spacing-xl;
     padding: vars.$spacing-lg;
     overflow: hidden;
     position: relative;
@@ -119,6 +122,10 @@
     //Responsive Design
     @include mxs.responsive(550px) {
         max-width: 300px;
+    }
+
+    @include mxs.responsive(1250px) {
+        margin-block: 0;
     }
 }
 
