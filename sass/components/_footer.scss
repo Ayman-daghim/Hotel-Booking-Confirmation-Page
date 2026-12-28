@@ -17,4 +17,9 @@
     font-family: vars.$font-family-dm-mono;
     color: vars.$sun-500;
     text-underline-offset: 2px;
+
+    &:hover {
+        color: vars.$terracotta-400;
+        font-weight: 500;
+    }
 }

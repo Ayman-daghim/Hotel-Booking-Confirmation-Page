@@ -62,6 +62,17 @@
     // Responsive Design
     @include mxs.responsive(1250px) {
         display: flex;
+
+        &:hover {
+            font-weight: 500;
+        }
+
+        &:hover ~ .welcome-card {
+            transform: translateX(55px) rotate(-5deg);
+        }
+        &:hover ~ .receipt {
+            transform: translateX(-55px) rotate(5deg);
+        }
     }
 }
 
@@ -95,6 +106,7 @@
         flex-basis: calc((90% - vars.$spacing-2xl) / 2);
         transform-origin: left top;
         transform: rotate(5deg);
+        transition: all 0.9s;
     }
 }
 
@@ -178,6 +190,7 @@
         flex-basis: calc((90% - vars.$spacing-2xl) / 2);
         transform-origin: right top;
         transform: rotate(-5deg);
+        transition: all 0.9s;
     }
 }
 
@@ -416,5 +429,9 @@
         }
         text-transform: vars.$text-uppercase;
         cursor: pointer;
+
+        &:hover {
+            background-color: vars.$neutral-400;
+        }
     }
 }

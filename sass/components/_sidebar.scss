@@ -38,10 +38,16 @@
     border: 1px solid vars.$neutral-400;
     border-radius: 3px;
     cursor: pointer;
+    // transition: all 0.1s;
 
     //Responsive Design
     @include mxs.responsive(1250px) {
         display: none;
+    }
+
+    &:hover {
+        transform: scale(1.01);
+        background-color: vars.$neutral-200;
     }
 }
 
@@ -60,7 +66,11 @@
 }
 
 .sidebar__nav {
-    @include mxs.flex-center($justify: flex-start, $align: stretch);
+    @include mxs.flex-center(
+        $justify: flex-start,
+        $align: stretch,
+        $gap: vars.$spacing-xs
+    );
     flex-grow: 1;
 }
 
@@ -74,6 +84,10 @@
     border-radius: vars.$spacing-md;
     padding: vars.$spacing-sm;
     text-decoration: none;
+
+    &:hover {
+        background-color: vars.$neutral-0;
+    }
 }
 
 .sidebar__link--active {

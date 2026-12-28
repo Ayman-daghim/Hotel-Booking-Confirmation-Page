@@ -71,9 +71,17 @@
 .page-header__button--secondary {
     background-color: vars.$neutral-0;
     color: vars.$neutral-900;
+
+    &:hover {
+        background-color: vars.$neutral-200;
+    }
 }
 
 .page-header__button--primary {
     background-color: vars.$neutral-900;
     color: vars.$neutral-0;
+
+    &:hover {
+        background-color: vars.$neutral-800;
+    }
 }
