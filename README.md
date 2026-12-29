@@ -4,6 +4,11 @@ A responsive hotel booking confirmation page built with HTML, Sass, and CSS. The
 
 This project is part of a Frontend Mentor challenge, designed to improve frontend development skills through hands-on practice and real-world design implementation.
 
+## Live Demo
+
+- **Live Site:** [View Live Site](https://ayman-daghim.github.io/Hotel-Booking-Confirmation-Page/)
+- **Frontend Mentor Challenge:** [View Challenges](https://www.frontendmentor.io/solutions/hotel-booking-confirmation-page-KSj6KO4j_T)
+
 ## Screenshots
 
 ### Desktop Design
